@@ -1,0 +1,35 @@
+﻿services:
+  web:
+    build: .
+    container_name: app_web_infra
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT}:80"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      - db
+    networks:
+      - red_servicios
+
+  db:
+    image: postgres:15-alpine
+    container_name: db_postgres_infra
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata_inventario:/var/lib/postgresql/data
+    networks:
+      - red_servicios
+
+volumes:
+  pgdata_inventario:
+
+networks:
+  red_servicios:
+    driver: bridge

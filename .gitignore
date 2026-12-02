@@ -1,0 +1,16 @@
+﻿# Variables de entorno reales (NUNCA subir a GitHub)
+.env
+*.env.local
+
+# Datos persistentes y volúmenes locales de Docker
+postgres_data/
+pgdata/
+backups/*.sql
+backups/*.dump
+
+# Archivos temporales del sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
